@@ -20,15 +20,12 @@ type Props = {
 };
 
 const Timeline = ({blocks, conflictingIds, onCreateBlock, onCommitTimes, onPressBlock}: Props) => {
-  // A tap that lands on an existing block is handled by that block's own
-  // gesture (see TimeBlock's movePan onEnd tap-detection), so this handler
-  // only needs to run when the tap is on genuinely empty timeline space.
+
   const createTapGesture = Gesture.Tap().onEnd(event => {
     runOnJS(onCreateBlock)(yToMinutes(event.y));
   });
 
-  // Disabled for the duration of any block drag/resize so the ScrollView's
-  // own pan can never compete with a block's pan for the same touch.
+
   const [scrollEnabled, setScrollEnabled] = useState(true);
   const handleBlockGestureActiveChange = (active: boolean) => setScrollEnabled(!active);
 
@@ -36,8 +33,7 @@ const Timeline = ({blocks, conflictingIds, onCreateBlock, onCommitTimes, onPress
     <ScrollView
       style={styles.scroll}
       contentContainerStyle={{height: TIMELINE_HEIGHT}}
-      scrollEnabled={scrollEnabled}
->
+      scrollEnabled={scrollEnabled}>
       <GestureDetector gesture={createTapGesture}>
         <View style={StyleSheet.absoluteFill} />
       </GestureDetector>
