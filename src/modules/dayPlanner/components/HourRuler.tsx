@@ -18,11 +18,6 @@ const formatHourLabel = (minutes: number): string => {
   return `${hour12} ${period}`;
 };
 
-/**
- * Purely decorative hour labels + gridlines for the timeline background.
- * Rendered with pointerEvents="none" so taps pass through to the canvas's
- * tap-to-create gesture underneath.
- */
 const HourRuler = () => {
   return (
     <View style={styles.container} pointerEvents="none">

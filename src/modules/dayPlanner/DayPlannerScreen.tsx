@@ -39,6 +39,7 @@ const DayPlannerScreen = () => {
     const {startMinutes, endMinutes} = clampBlockToDay(start, start + DEFAULT_DURATION_MINUTES);
     const created = addBlock(startMinutes, endMinutes);
     setEditingBlockId(created.id);
+
   };
 
   const handleCommitTimes = (id: string, startMinutes: number, endMinutes: number) => {
@@ -59,6 +60,7 @@ const DayPlannerScreen = () => {
     }
     setDeletedBlock(null);
   };
+  
 
   return (
     <SafeAreaView style={styles.container} edges={['top', 'bottom']}>

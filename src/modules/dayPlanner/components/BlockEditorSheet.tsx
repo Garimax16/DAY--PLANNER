@@ -2,7 +2,7 @@ import React, {useEffect, useState} from 'react';
 import {
   KeyboardAvoidingView,
   Modal,
-  Platform,
+  // Platform,
   Pressable,
   StyleSheet,
   Text,
@@ -29,6 +29,7 @@ const BlockEditorSheet = ({block, onClose, onChangeTitle, onDelete}: Props) => {
     if (block) {
       setTitleDraft(block.title);
     }
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [block?.id]);
 
   if (!block) {
@@ -51,7 +52,6 @@ const BlockEditorSheet = ({block, onClose, onChangeTitle, onDelete}: Props) => {
     <Modal visible transparent animationType="slide" onRequestClose={handleClose}>
       <Pressable style={styles.backdrop} onPress={handleClose} />
       <KeyboardAvoidingView
-        behavior={Platform.OS === 'ios' ? 'padding' : undefined}
         style={styles.sheetWrapper}>
         <View style={styles.sheet}>
           <View style={[styles.colorDot, {backgroundColor: block.color}]} />
